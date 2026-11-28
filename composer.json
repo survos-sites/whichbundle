@@ -8,7 +8,7 @@
         "pwa",
         "datatables"
     ],
-    "minimum-stability": "dev",
+    "minimum-stability": "beta",
     "prefer-stable": true,
     "require": {
         "php": "^8.5",
@@ -151,8 +151,7 @@
     },
     "extra": {
         "symfony": {
-            "allow-contrib": true,
-            "require": "^8.2"
+            "allow-contrib": true
         }
     },
     "scripts": {
@@ -184,9 +183,11 @@
         "coverage": "php -d xpcov.enabled=1 vendor/bin/phpunit --coverage-html coverage",
         "pre-update-cmd": "mkdir -p var/routes"
     },
-    "repositories": [{
-        "name": "jwage-pr",
-        "type": "vcs",
-        "url": "https://github.com/tacman/phpamqplib-messenger"
-    }]
+    "repositories": [
+        {
+            "name": "jwage-pr",
+            "type": "vcs",
+            "url": "https://github.com/tacman/phpamqplib-messenger"
+        }
+    ]
 }
