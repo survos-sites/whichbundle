@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Mcp;
 
 use App\Catalog\PackageFinder;
-use Mcp\Capability\Attribute\McpTool;
-use Mcp\Exception\ToolCallException;
+use Mcp\Server\Capability\Attribute\McpTool;
+use Mcp\Server\Exception\ToolCallException;
 use Mcp\Schema\ToolAnnotations;
 
 /** Read-only MCP tools over the package catalog. The chat (/ask) calls the same methods. */

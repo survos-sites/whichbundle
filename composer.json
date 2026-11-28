@@ -70,7 +70,7 @@
         "symfony/intl": "^8.1",
         "symfony/lock": "^8.1",
         "symfony/mailer": "^8.1",
-        "symfony/mcp-bundle": "^1.0.0-beta1",
+        "symfony/mcp-bundle": "dev-main",
         "symfony/mime": "^8.1",
         "symfony/monolog-bundle": "^3.10|^4.0",
         "symfony/notifier": "^8.1",
