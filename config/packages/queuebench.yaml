@@ -1,0 +1,7 @@
+# Opt-in only: tools/benchmark-queues.py supplies an isolated database and DSN.
+when@queuebench:
+    survos_elastic:
+        spool_enabled: false
+    doctrine:
+        dbal:
+            schema_filter: '~^(?!(?:messenger_messages$|messenger_amp_messages$|cache_items$))~'
