@@ -280,9 +280,9 @@ php bin/console messenger:consume elastic --no-debug
 
 `/semantic-search` uses SearchBundle's LiveComponent Lexical/Semantic/Hybrid tabs.
 The original InstantSearch browser remains at `/`. Semantic search uses persisted
-768-dimensional Nomic vectors, stored in PostgreSQL JSONB and projected into an ES
+1,536-dimensional OpenAI `text-embedding-3-small` vectors, stored in PostgreSQL JSONB and projected into an ES
 `dense_vector`; there is no native pgvector column or SQL vector index. Rebuilding
-Elasticsearch never calls the model. Model digest, text version and full source text
+Elasticsearch never calls the model. Model, dimensions, revision, text recipe and full source text
 are fingerprinted; stale/rejected vectors map to null, and vectors/provenance are
 excluded from public hit fields. Provenance uses an opaque JSON scalar so automatic
 scalar field inference does not expose it through the original browser either.
