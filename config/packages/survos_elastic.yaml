@@ -4,3 +4,5 @@ survos_elastic:
     transport_dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
     driver: doctrine
     retry_strategy: { max_retries: 3, multiplier: 2 }
+
+    spool_enabled: '%env(bool:ELASTIC_LOCAL_SPOOL_ENABLED)%'

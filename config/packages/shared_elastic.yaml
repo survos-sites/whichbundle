@@ -1,0 +1,16 @@
+parameters:
+    env(SHARED_ES_ENABLED): '0'
+    env(ELASTIC_LOCAL_SPOOL_ENABLED): '1'
+    env(SHARED_ES_DSN): 'phpamqplib://guest:guest@127.0.0.1:5672/survos-services-dev'
+
+framework:
+    messenger:
+        transports:
+            shared_elastic:
+                dsn: '%env(SHARED_ES_DSN)%'
+                serializer: messenger.transport.interop_serializer
+                options:
+                    exchange: { name: survos.elastic.v1, type: direct, default_publish_routing_key: documents }
+                    queues:
+                        survos.elastic.v1: { binding_keys: [documents] }
+                    confirm_timeout: 5
