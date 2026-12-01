@@ -23,10 +23,23 @@
                         {% for place in package.places %}<code class="badge badge-secondary">{{ place }}</code> {% endfor %}
                     </div>
 
-                    {% if package.description %}
+                    {% set description = package.description ?: package.canonicalProbe.description|default(null) %}
+                    {% if description %}
                         <blockquote class="blockquote mb-4">
-                            {{ package.description }}
+                            {{ description }}
                         </blockquote>
+                    {% endif %}
+
+                    {% if resources is not empty %}
+                        <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="Try this package and read its documentation">
+                            {% for resource in resources %}
+                                <a href="{{ resource.url }}" target="_blank" rel="noopener noreferrer"
+                                   class="btn {{ resource.kind == 'demo' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                   title="{{ resource.source }} · {{ resource.url }}">
+                                    {{ resource.label }} <span aria-hidden="true">↗</span>
+                                </a>
+                            {% endfor %}
+                        </nav>
                     {% endif %}
 
                     <div class="row">

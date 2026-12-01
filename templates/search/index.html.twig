@@ -5,7 +5,7 @@
 {% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('styles/search.css') }}">{% endblock %}
 {% block page_content %}
 {% set sc = survos_stimulus('search-bundle', 'instantsearch') %}
-<div class="pk-shell" {{ stimulus_controller(sc, {endpoint: path('survos_search_instant'), name: name, template: path('app_search_template'), sorts: sorts}) }}>
+<div class="pk-shell" {{ stimulus_controller(sc, {endpoint: path('survos_search_instant'), name: name, template: path('app_search_template', {v: templateVersion}), sorts: sorts}) }}>
     <header class="pk-heading">
         <div class="pk-title">
             <h1>Symfony bundles</h1>

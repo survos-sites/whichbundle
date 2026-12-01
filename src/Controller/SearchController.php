@@ -39,6 +39,7 @@ final class SearchController extends AbstractController
 
         return $this->render('search/index.html.twig', [
             'name' => self::SEARCH,
+            'templateVersion' => substr(hash_file('sha256', $this->getParameter('kernel.project_dir').'/templates/search/package.browser.twig'), 0, 12),
             'facets' => array_intersect_key(self::FACETS, array_flip($available)),
             'sorts' => $sorts,
             'indexProblem' => $this->indexProblem($http, $dsn, $prefix.'package'),
@@ -66,13 +67,32 @@ final class SearchController extends AbstractController
     /** Why search cannot work (null when the index is there), so the page can say what to run. */
     private function indexProblem(HttpClientInterface $http, string $dsn, string $alias): ?string
     {
-        $base = preg_replace('#^elasticsearch://#', 'http://', $dsn);
+        $parts = parse_url($dsn);
+        if (!is_array($parts) || !isset($parts['host'])) {
+            return 'unreachable';
+        }
+        $scheme = ($parts['scheme'] ?? '') === 'elasticsearch+https' ? 'https' : 'http';
+        $base = sprintf('%s://%s:%d', $scheme, $parts['host'], $parts['port'] ?? 9200);
+        parse_str($parts['query'] ?? '', $query);
+        $options = ['timeout' => 2];
+        if (!empty($query['ca'])) {
+            $options['cafile'] = $query['ca'];
+        }
+        if (!empty($query['api_key'])) {
+            $options['headers']['Authorization'] = 'ApiKey '.$query['api_key'];
+        } elseif (isset($parts['user'])) {
+            $options['auth_basic'] = [rawurldecode($parts['user']), rawurldecode($parts['pass'] ?? '')];
+        }
         try {
-            $status = $http->request('HEAD', rtrim($base, '/').'/'.$alias, ['timeout' => 2])->getStatusCode();
+            $status = $http->request('HEAD', $base.'/'.$alias, $options)->getStatusCode();
         } catch (\Throwable) {
             return 'unreachable';
         }
 
-        return 404 === $status ? 'missing' : null;
+        return match ($status) {
+            200 => null,
+            404 => 'missing',
+            default => 'unreachable',
+        };
     }
 }

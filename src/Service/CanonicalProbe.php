@@ -41,7 +41,9 @@ final class CanonicalProbe
                 && new \DateTimeImmutable($package->canonicalProbe['checkedAt']) > new \DateTimeImmutable('-24 hours')) {
                 continue;
             }
-            $package->canonicalProbe = ['url' => $url, 'checkedAt' => (new \DateTimeImmutable())->format(DATE_ATOM), 'status' => null, 'outcome' => 'inconclusive'];
+            $metadata = ($package->canonicalProbe['url'] ?? $url) === $url
+                ? array_intersect_key($package->canonicalProbe ?? [], array_flip(['homepageUrl', 'description', 'metadataCheckedAt'])) : [];
+            $package->canonicalProbe = $metadata + ['url' => $url, 'checkedAt' => (new \DateTimeImmutable())->format(DATE_ATOM), 'status' => null, 'outcome' => 'inconclusive'];
             if (!$url || !preg_match('{^https?://}i', $url)) {
                 $package->canonicalProbe['detail'] = 'No HTTP repository URL';
                 continue;
@@ -99,7 +101,7 @@ final class CanonicalProbe
         }
         $fields = [];
         foreach ($repositories as $i => [$package, $owner, $name]) {
-            $fields[] = sprintf('r%d: repository(owner: %s, name: %s) { url }', $i, json_encode($owner, JSON_THROW_ON_ERROR), json_encode($name, JSON_THROW_ON_ERROR));
+            $fields[] = sprintf('r%d: repository(owner: %s, name: %s) { url homepageUrl description }', $i, json_encode($owner, JSON_THROW_ON_ERROR), json_encode($name, JSON_THROW_ON_ERROR));
         }
         try {
             $response = $this->http->request('POST', 'https://api.github.com/graphql', [
@@ -125,6 +127,8 @@ final class CanonicalProbe
                 if (isset($body['data']['r'.$i]['url'])) {
                     $package->canonicalProbe['outcome'] = 'available';
                     $package->canonicalProbe['resolvedUrl'] = $body['data']['r'.$i]['url'];
+                    $package->canonicalProbe['homepageUrl'] = $body['data']['r'.$i]['homepageUrl'] ?? null;
+                    $package->canonicalProbe['description'] = $body['data']['r'.$i]['description'] ?? null;
                 } else {
                     foreach ($body['errors'] ?? [] as $error) {
                         if (($error['path'][0] ?? null) === 'r'.$i && ($error['type'] ?? null) === 'NOT_FOUND') {

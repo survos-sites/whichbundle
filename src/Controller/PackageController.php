@@ -8,6 +8,7 @@ namespace App\Controller;
 
 use App\Entity\Package;
 use App\Schema\PackageSchema;
+use App\Service\PackageResources;
 use App\Workflow\PackagePlace;
 use App\Workflow\PackageWorkflow;
 use Doctrine\ORM\EntityManagerInterface;
@@ -44,6 +45,7 @@ class PackageController extends AbstractController
 //        Package $package,
         Request $request,
         PackageSchema $packageSchema,
+        PackageResources $resources,
         #[Target(PackageWorkflow::WORKFLOW_NAME)] WorkflowInterface $workflow,
         ?string $transition = null,
     ): Response {
@@ -81,6 +83,7 @@ class PackageController extends AbstractController
         return $this->render('package/show.html.twig', [
             'package' => $package,
             'composer' => $package->data,
+            'resources' => $resources->forPackage($package),
         ]);
     }
 

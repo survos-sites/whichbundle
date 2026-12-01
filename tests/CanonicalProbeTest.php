@@ -69,7 +69,7 @@ final class CanonicalProbeTest extends TestCase
             ++$calls;
             self::assertSame('https://api.github.com/graphql', $url);
             return new MockResponse(json_encode([
-                'data' => ['r0' => ['url' => 'https://github.com/example/moved'], 'r1' => null, 'r2' => null],
+                'data' => ['r0' => ['url' => 'https://github.com/example/moved', 'homepageUrl' => 'https://demo.example.org', 'description' => 'Widgets'], 'r1' => null, 'r2' => null],
                 'errors' => [['path' => ['r1'], 'type' => 'NOT_FOUND'], ['path' => ['r2'], 'type' => 'FORBIDDEN']],
             ], JSON_THROW_ON_ERROR));
         }), 'test-token');
@@ -77,6 +77,8 @@ final class CanonicalProbeTest extends TestCase
         self::assertSame(1, $calls);
         self::assertTrue($packages[0]->canonicalAvailable);
         self::assertSame('https://github.com/example/moved', $packages[0]->canonicalProbe['resolvedUrl']);
+        self::assertSame('https://demo.example.org', $packages[0]->canonicalProbe['homepageUrl']);
+        self::assertSame('Widgets', $packages[0]->canonicalProbe['description']);
         self::assertTrue($packages[1]->canonicalUnavailable);
         self::assertSame('inconclusive', $packages[2]->canonicalProbe['outcome']);
     }

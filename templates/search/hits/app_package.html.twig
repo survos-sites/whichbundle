@@ -4,8 +4,7 @@
             <div class="d-flex justify-content-between align-items-start gap-3">
                 <div class="min-w-0">
                     <h3 class="card-title h5 mb-1 text-truncate">
-                        <a href="https://packagist.org/packages/{{ doc.id|replace({'--': '/'}) }}"
-                           target="_blank" rel="noopener">{{ doc.id|replace({'--': '/'}) }}</a>
+                        <a href="{{ path('package_show', {packageId: doc.id}) }}">{{ doc.id|replace({'--': '/'}) }}</a>
                     </h3>
                     {% if doc.description is defined and doc.description %}
                         <p class="text-secondary mb-2">{{ doc.description }}</p>
