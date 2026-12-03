@@ -29,7 +29,7 @@
         {% if chatReady and not transcript %}
             <twig:survos:deep_chat :url="path('ask_post')" :csrfToken="csrf_token('packages_ask')" :history="history"
                 :maxLength="max_question" placeholder="Ask about a bundle or library…"
-                style="width:100%;height:60vh" aria-label="Ask the package catalog"/>
+                class="d-block w-100" style="height:60vh" aria-label="Ask the package catalog"/>
             <a class="d-inline-block my-2" href="{{ path('ask', {view: 'transcript'}) }}">Text view and catalog lookup details</a>
         {% else %}
             {% for turn in turns %}
