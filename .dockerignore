@@ -11,6 +11,7 @@ tests
 doc
 docs
 *.md
+!config/prompts/packages-chat.md
 .env.local
 .env.local.php
 .env.*.local

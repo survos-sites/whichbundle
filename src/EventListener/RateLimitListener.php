@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -37,47 +38,40 @@ final readonly class RateLimitListener
         }
         $request = $event->getRequest();
         $limit = match ($request->attributes->get('_route')) {
-            'ask_post' => $this->firstRejected(
-                $this->askVisitor->create(self::visitor($request))->consume(),
-                $this->askSite->create('site')->consume(),
-            ),
+            'ask_post' => $this->askVisitor->create(self::visitor($request))->consume(),
             '_mcp_endpoint_packages' => 'OPTIONS' === $request->getMethod() ? null
-                : $this->firstRejected($this->mcpVisitor->create(self::visitor($request))->consume()),
+                : $this->mcpVisitor->create(self::visitor($request))->consume(),
             default => null,
         };
-        if (null === $limit) {
-            return;
+        if (null !== $limit && !$limit->isAccepted()) {
+            $event->setResponse($this->rejectedResponse($request, $limit));
         }
+    }
 
+    /** Charge the shared budget only when the controller is ready to call the agent. */
+    public function reserveQuestion(Request $request): ?Response
+    {
+        $limit = $this->askSite->create('site')->consume();
+
+        return $limit->isAccepted() ? null : $this->rejectedResponse($request, $limit);
+    }
+
+    private function rejectedResponse(Request $request, RateLimit $limit): Response
+    {
         $retry = max(1, $limit->getRetryAfter()->getTimestamp() - time());
         $message = sprintf('Too many questions right now. Please try again in %s.', $retry < 120 ? $retry.' seconds' : (int) ceil($retry / 60).' minutes');
         if ('ask_post' === $request->attributes->get('_route') && 'json' === $request->getContentTypeFormat()) {
-            $event->setResponse(new JsonResponse(['error' => $message], Response::HTTP_TOO_MANY_REQUESTS, ['Retry-After' => (string) $retry]));
-
-            return;
+            return new JsonResponse(['error' => $message], Response::HTTP_TOO_MANY_REQUESTS, ['Retry-After' => (string) $retry]);
         }
-        if ('ask_post' === $request->attributes->get('_route') && $request->hasSession()) {
-            $request->getSession()->getFlashBag()->add('warning', $message);
-            $event->setResponse(new RedirectResponse($this->urls->generate('ask', ['view' => 'transcript'])));
-
-            return;
+        if ('ask_post' === $request->attributes->get('_route') && $request->hasSession() && ($session = $request->getSession()) instanceof FlashBagAwareSessionInterface) {
+            $session->getFlashBag()->add('warning', $message);
+            return new RedirectResponse($this->urls->generate('ask', ['view' => 'transcript']));
         }
-        $event->setResponse(new Response(
+        return new Response(
             str_replace('questions', 'requests', $message),
             Response::HTTP_TOO_MANY_REQUESTS,
             ['Retry-After' => (string) $retry, 'Content-Type' => 'text/plain; charset=utf-8'],
-        ));
-    }
-
-    private function firstRejected(RateLimit ...$limits): ?RateLimit
-    {
-        foreach ($limits as $limit) {
-            if (!$limit->isAccepted()) {
-                return $limit;
-            }
-        }
-
-        return null;
+        );
     }
 
     /**

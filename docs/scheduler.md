@@ -90,7 +90,8 @@ final class PackagistSchedule implements ScheduleProviderInterface
   when the holder's connection closes, which is the semantics we want.
 - **Not `stateful()`.** A stateful schedule replays missed ticks after downtime. We
   don't need that: the feed cursor already replays every change since the last
-  successful run, however long the gap.
+  successful run while Packagist retains that history. The daily chat purge is anchored
+  to 03:00 UTC so hourly worker restarts preserve its next run time.
 
 Check it:
 

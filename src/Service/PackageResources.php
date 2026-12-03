@@ -26,6 +26,9 @@ final class PackageResources
             finally { libxml_clear_errors(); libxml_use_internal_errors($previous); }
             $xpath = new \DOMXPath($dom);
             foreach ($xpath->query('//a[@href and not(ancestor::pre) and not(ancestor::code)]') as $anchor) {
+                if (!$anchor instanceof \DOMElement) {
+                    continue;
+                }
                 $url = $anchor->getAttribute('href');
                 $label = trim($anchor->textContent.' '.$anchor->getAttribute('title'));
                 foreach ($anchor->getElementsByTagName('img') as $image) { $label .= ' '.$image->getAttribute('alt'); }

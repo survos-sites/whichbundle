@@ -70,6 +70,7 @@ jobs:
           image="$IMAGE@$DIGEST"
           docker pull "$image"
           docker run --rm --entrypoint sh "$image" -ec '
+            test -s /app/config/prompts/packages-chat.md
             test -f /app/Procfile
             test -f /app/app.json
             test -f /app/vendor/autoload_runtime.php
@@ -79,11 +80,16 @@ jobs:
             frankenphp version
             frankenphp validate --config /etc/caddy/Caddyfile
           '
-          # Exercise Caddy/static routing without production credentials or data.
+          # Exercise Caddy and the compiled chat import without production credentials or data.
           docker run -d --name packages-smoke -p 127.0.0.1:8080:80 "$image"
           trap 'docker logs packages-smoke; docker rm -f packages-smoke >/dev/null' EXIT
           curl --fail --silent --show-error --retry 12 --retry-all-errors \
             --retry-delay 2 --max-time 10 http://127.0.0.1:8080/favicon.ico >/dev/null
+          chat_asset=$(docker exec packages-smoke php -r '
+            $imports = json_decode(file_get_contents("/app/public/assets/importmap.json"), true, flags: JSON_THROW_ON_ERROR);
+            echo $imports["deep-chat/dist/deepChat.bundle.js"]["path"] ?? throw new RuntimeException("Missing Deep Chat import");
+          ')
+          curl --fail --silent --show-error --max-time 10 "http://127.0.0.1:8080${chat_asset}" >/dev/null
 
       - name: Record the release artifact
         env:

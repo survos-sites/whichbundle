@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Chat\ToolCallLog;
 use App\Entity\ChatTurn;
+use App\EventListener\RateLimitListener;
 use App\Service\PackageEmbeddingService;
 use Doctrine\ORM\EntityManagerInterface;
 use League\CommonMark\CommonMarkConverter;
@@ -39,6 +40,7 @@ final class AskController extends AbstractController
     public function __construct(
         #[Autowire(service: 'ai.agent.packages_chat')] private readonly AgentInterface $agent,
         private readonly ToolCallLog $log,
+        private readonly RateLimitListener $limits,
         private readonly CacheInterface $cache,
         private readonly LoggerInterface $logger,
         private readonly EntityManagerInterface $em,
@@ -90,8 +92,10 @@ final class AskController extends AbstractController
         }
         $question = trim(mb_substr((string) $request->request->get('question', ''), 0, self::MAX_QUESTION));
         if ('' !== $question && $this->chatReady()) {
-            $id = $this->conversation($request);
-            $this->answer($id, $question);
+            if ($limited = $this->limits->reserveQuestion($request)) {
+                return $limited;
+            }
+            $this->answer($this->conversation($request), $question);
         }
 
         return $this->redirectToRoute('ask', ['view' => 'transcript', '_fragment' => 'latest']);
@@ -117,6 +121,9 @@ final class AskController extends AbstractController
             return $this->json(['error' => self::UNAVAILABLE], Response::HTTP_SERVICE_UNAVAILABLE);
         }
 
+        if ($limited = $this->limits->reserveQuestion($request)) {
+            return $limited;
+        }
         $turn = $this->answer($this->conversation($request), $question);
         return ($turn['failed'] ?? false)
             ? $this->json(['error' => self::UNAVAILABLE], Response::HTTP_SERVICE_UNAVAILABLE)
