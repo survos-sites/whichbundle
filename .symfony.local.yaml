@@ -1,17 +1,11 @@
-# .symfony.local.yaml
 workers:
-
-  # built-in command that starts messenger consumer
-   # ES delivery is owned by survos-services; no per-app elastic consumer.
-   messenger_consume_load_composer:
-       cmd: ['symfony', 'console', 'messenger:consume', 'bundle.load']
-       watch: ['config', 'src', 'templates', 'vendor']
-
-
-
-#  messenger_consume_async: ~
-
-#  # you can also add your own custom commands
-#  build_spa:
-#    cmd: ['npm', '--cwd', './spa/', 'dev']
-
+    # Shared Elasticsearch delivery is owned by survos-services.
+    packages:
+        cmd: ['php', 'bin/console', 'messenger:consume', 'scheduler_packagist', 'bundle.fetch.docs', 'bundle.load', '--no-debug']
+        watch: ['config', 'src', 'vendor/composer/installed.json']
+    package_files:
+        cmd: ['php', 'bin/console', 'messenger:consume', 'bundle.extract', '--no-debug']
+        watch: ['config', 'src', 'vendor/composer/installed.json']
+    package_embeddings:
+        cmd: ['php', 'bin/console', 'messenger:consume', 'bundle.embed', '--no-debug']
+        watch: ['config', 'src', '.env.local', 'vendor/composer/installed.json']

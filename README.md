@@ -106,8 +106,12 @@ See [docs/native-workflow.md](docs/native-workflow.md).
 
 Packages are kept fresh from Packagist's changes feed: a Symfony Scheduler schedule
 runs `app:packagist:changes` every 5 minutes and queues a reload only for tracked
-packages that changed. One worker consumes the schedule and the work queues with
-Symfony 8.2's `--concurrency`; see [docs/scheduler.md](docs/scheduler.md).
+packages that changed. New catalog rows enter the same workflow when imported by
+`app:load-data` or discovered as runtime dependencies. Locally, `symfony server:start -d`
+starts the scheduler, package, file extraction and embedding consumers from
+`.symfony.local.yaml`. With shared indexing enabled, Survos Services delivers
+the prepared documents to Elasticsearch. On Dokku, the `Procfile` defines the
+workers and `dokku ps:report packages` shows which are running. See [docs/scheduler.md](docs/scheduler.md).
 
 ```bash
 bin/console app:packagist:changes        # first run stores the feed cursor
@@ -287,9 +291,9 @@ are fingerprinted; stale/rejected vectors map to null, and vectors/provenance ar
 excluded from public hit fields. Provenance uses an opaque JSON scalar so automatic
 scalar field inference does not expose it through the original browser either.
 
-This app is the reference for vectors stored with Doctrine: one pooled vector per package in
-`package.embedding`, copied into Elasticsearch at index time. For the other design, vectors kept
-outside the database in an ai-embed-bundle DuckDB sidecar with S3 snapshots, see kpa.
+PostgreSQL is the durable embedding cache. Each package keeps its pooled README vector in
+`package.embedding` and its fingerprint in `package.embedding_fingerprint`. The indexing
+worker can republish a current vector from these columns after an Elasticsearch rebuild.
 
 README vectors come from OpenAI `text-embedding-3-small` (1536 dimensions): set
 `OPENAI_API_KEY`, `PACKAGE_EMBED_MODEL` and `PACKAGE_EMBED_REVISION`. Full normalized

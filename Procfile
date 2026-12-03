@@ -38,5 +38,5 @@ bundle-load: php -d memory_limit=512M bin/console messenger:consume scheduler_pa
 # Each stored document (README, AGENTS) is read by its own queued transition after
 # fetch_docs; without this worker bundle.extract only grows.
 bundle-extract: php -d memory_limit=512M bin/console messenger:consume bundle.extract --time-limit=3600 --memory-limit=256M
-# Embeddings use the configured local Ollama endpoint; keep this worker serial.
+# README embeddings use OPENAI_API_KEY and PACKAGE_EMBED_MODEL. Keep this worker serial.
 bundle-embed: php -d memory_limit=512M bin/console messenger:consume bundle.embed --time-limit=3600 --memory-limit=256M

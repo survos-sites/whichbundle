@@ -6,6 +6,8 @@ namespace App\Tests;
 
 use App\Entity\Package;
 use App\Entity\PackageFile;
+use App\Service\PackageEmbeddingService;
+use Survos\SearchBundle\Search\SearchProvider;
 use App\Workflow\PackageFileWorkflow;
 use App\Tests\Support\RemoteFixtures;
 use App\Workflow\PackagePlace;
@@ -90,6 +92,15 @@ final class PackageWorkflowPipelineTest extends KernelTestCase
         $package = $this->fresh();
         self::assertEquals(PackagePlace::marking(PackagePlace::Documented), $package->getMarking());
         self::assertSame(RemoteFixtures::README, $package->readme);
+
+        self::assertCount(1, $this->sent('bundle.embed'));
+        $this->work('bundle.embed');
+        $package = $this->fresh();
+        self::assertCount(PackageEmbeddingService::DIMENSIONS, $package->embedding);
+        $search = self::getContainer()->get(SearchProvider::class)->getSearch('package_semantic')->create();
+        $document = ($search->getAdapterParameters()['documentMapper'])($package);
+        self::assertSame($package->embedding, $document['embedding']);
+        self::assertContains('8.2', $document['symfonyVersions']);
     }
 
     public function testFetchedDocumentsBecomeFilesThatAreExtractedByTheirOwnMessages(): void
