@@ -6,7 +6,15 @@
         <h1 class="display-6 mb-4">which<b>Bundle</b></h1>
 
         {% if chatReady %}
-            <twig:CatalogQuestion :maxLength="max_question" :retentionDays="retention_days" />
+            <twig:survos:chat_question :url="path('ask_post')" :csrfToken="csrf_token('packages_ask')"
+                label="Ask the catalog" inputId="catalog-question" placeholder="Which tools find missing translation keys?"
+                :maxLength="max_question" :note="'Questions and answers are saved for ' ~ retention_days ~ ' days. Please leave out personal information.'">
+                <twig:block name="fields">
+                    <input type="hidden" name="new" value="1">
+                    <noscript><input type="hidden" name="view" value="transcript"></noscript>
+                </twig:block>
+                <twig:block name="button">{{ ux_icon('tabler:message-chatbot', {class: 'icon'}) }} Ask</twig:block>
+            </twig:survos:chat_question>
         {% endif %}
         <p class="lead">I'm a huge fan of third-party components, and especially Symfony bundles. If someone else has already solved the problem and made it available, yay!</p>
         <p>But Symfony has a <em>huge</em> number of bundles, and I'm only interested in the ones that work with my stack: the latest releases of PHP and Symfony. So I wrote whichBundle to filter out the noise of older bundles.</p>
