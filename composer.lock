@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a8ff03ba8cfaa8996efa49798ff5d092",
+    "content-hash": "25ca53ef63d72f0b779fa62350d6ddd3",
     "packages": [
         {
             "name": "adbario/php-dot-notation",
@@ -7710,16 +7710,16 @@
         },
         {
             "name": "survos/ai-chat-bundle",
-            "version": "2.47.1",
+            "version": "2.47.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/ai-chat-bundle.git",
-                "reference": "ee8c17ec70fd2a1d0cf75d683d79ce74807bd508"
+                "reference": "431eca1b886a510bd57b5e500ab7055269bac5f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/ai-chat-bundle/zipball/ee8c17ec70fd2a1d0cf75d683d79ce74807bd508",
-                "reference": "ee8c17ec70fd2a1d0cf75d683d79ce74807bd508",
+                "url": "https://api.github.com/repos/survos/ai-chat-bundle/zipball/431eca1b886a510bd57b5e500ab7055269bac5f1",
+                "reference": "431eca1b886a510bd57b5e500ab7055269bac5f1",
                 "shasum": ""
             },
             "require": {
@@ -7742,7 +7742,7 @@
             },
             "suggest": {
                 "symfony/stimulus-bundle": "Loads the browser chat controllers.",
-                "symfony/ux-twig-component": "Renders the optional survos:deep_chat component."
+                "symfony/ux-twig-component": "Renders the optional survos:chat_question and survos:deep_chat components."
             },
             "type": "symfony-bundle",
             "extra": {
@@ -7782,7 +7782,7 @@
             ],
             "support": {
                 "issues": "https://github.com/survos/ai-chat-bundle/issues",
-                "source": "https://github.com/survos/ai-chat-bundle/tree/2.47.1"
+                "source": "https://github.com/survos/ai-chat-bundle/tree/2.47.2"
             },
             "funding": [
                 {
@@ -7790,8 +7790,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-03T14:31:27+00:00",
-            "published-time": "2026-12-03T14:31:57+00:00"
+            "time": "2026-12-03T20:38:46+00:00",
+            "published-time": "2026-12-03T20:38:51+00:00"
         },
         {
             "name": "survos/api-grid-bundle",
