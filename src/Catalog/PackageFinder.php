@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Catalog;
 
 use App\Entity\Package;
+use App\Service\CatalogElasticsearch;
 use App\Service\PackageEmbeddingService;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -32,18 +33,15 @@ final readonly class PackageFinder
     private const float MEANING_WEIGHT = 0.5;
     private const int README_EXCERPT = 6000;
 
-    private string $es;
-
     public function __construct(
         private HttpClientInterface $http,
         private EntityManagerInterface $em,
         private PackageEmbeddingService $embeddings,
         private UrlGeneratorInterface $urls,
         private LoggerInterface $logger,
-        #[Autowire(env: 'ELASTICSEARCH_DSN')] string $dsn,
+        private CatalogElasticsearch $es,
         #[Autowire(env: 'SEARCH_INDEX_PREFIX')] private string $prefix,
     ) {
-        $this->es = rtrim((string) preg_replace('#^elasticsearch://#', 'http://', $dsn), '/');
     }
 
     /**
@@ -98,14 +96,14 @@ final readonly class PackageFinder
         $embedded = false;
         try {
             $vector = $this->embeddings->embed($question);
-            $embedded = true;
             $semantic = $this->ids($this->prefix.'package_semantic', [
                 'size' => $depth,
                 '_source' => false,
                 'knn' => ['field' => 'embedding', 'query_vector' => $vector, 'k' => $depth, 'num_candidates' => 400, 'similarity' => self::MIN_SIMILARITY, 'filter' => $filters ?: null],
             ]);
+            $embedded = true;
         } catch (\Throwable $e) {
-            $this->logger->warning('Package search fell back to keywords: {message}', ['message' => $e->getMessage()]);
+            $this->logger->warning('Package search fell back to keywords ({exceptionType}).', ['exceptionType' => $e::class]);
         }
 
         $scores = [];
@@ -228,7 +226,7 @@ final readonly class PackageFinder
         if (isset($body['knn']['filter']) && null === $body['knn']['filter']) {
             unset($body['knn']['filter']);
         }
-        $data = $this->http->request('POST', $this->es.'/'.$index.'/_search', ['json' => $body, 'timeout' => 10])->toArray();
+        $data = $this->es->request('POST', $index.'/_search', $body);
 
         return array_map(static fn (array $hit) => (string) $hit['_id'], $data['hits']['hits'] ?? []);
     }

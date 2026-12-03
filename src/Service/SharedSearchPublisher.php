@@ -18,7 +18,6 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /** Local opt-in producer. Durable prepared messages live in WB until broker confirmation. */
 final class SharedSearchPublisher
@@ -26,9 +25,8 @@ final class SharedSearchPublisher
     public function __construct(private Connection $connection, private EntityManagerInterface $em,
         private ElasticOutbox $outbox, private UxSearchRegistry $registry, private SearchProvider $searches,
         private AdapterProvider $adapters, private ElasticIndexNameResolver $names, private AnalysisBuilder $analysis,
-        private PropertyAccessorInterface $accessor, private MessageBusInterface $bus, private HttpClientInterface $http,
-        #[Autowire('%env(bool:SHARED_ES_ENABLED)%')] private bool $enabled,
-        #[Autowire('%env(ELASTICSEARCH_DSN)%')] private string $dsn) {}
+        private PropertyAccessorInterface $accessor, private MessageBusInterface $bus, private CatalogElasticsearch $es,
+        #[Autowire('%env(bool:SHARED_ES_ENABLED)%')] private bool $enabled) {}
 
     public function enabled(): bool { return $this->enabled; }
 
@@ -59,12 +57,12 @@ final class SharedSearchPublisher
             $properties['_survos_deleted'] = ['type' => 'boolean'];
             $filter = ['bool' => ['must_not' => [['term' => ['_survos_deleted' => true]]]]];
             // Separate generation from all production indexes. Existing definitions are never replaced.
-            try { $this->es('GET', '_alias/'.$index); }
+            try { $this->es->request('GET', '_alias/'.$index, timeout: 20); }
             catch (\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface $e) {
                 if ($e->getResponse()->getStatusCode() !== 404) { throw $e; }
-                $this->es('PUT', $index.'_v1', ['mappings' => ['dynamic' => 'strict', 'properties' => $properties],
+                $this->es->request('PUT', $index.'_v1', ['mappings' => ['dynamic' => 'strict', 'properties' => $properties],
                     'settings' => $this->analysis->settings() + ['number_of_shards' => 1, 'number_of_replicas' => 0],
-                    'aliases' => [$index => ['filter' => $filter, 'is_write_index' => true]]]);
+                    'aliases' => [$index => ['filter' => $filter, 'is_write_index' => true]]], timeout: 20);
             }
         }
     }
@@ -150,17 +148,5 @@ final class SharedSearchPublisher
             is_array($value) => array_map($this->normalize(...), $value),
             default => $value,
         };
-    }
-
-    private function es(string $method, string $path, ?array $body = null): array
-    {
-        $parts = parse_url(str_replace(['elasticsearch+https://', 'elasticsearch://'], ['https://', 'http://'], $this->dsn));
-        parse_str($parts['query'] ?? '', $query);
-        $url = $parts['scheme'].'://'.$parts['host'].':'.($parts['port'] ?? 9200).'/'.$path;
-        $options = ['timeout' => 20];
-        if (!empty($query['api_key'])) { $options['headers']['Authorization'] = 'ApiKey '.$query['api_key']; }
-        if (!empty($query['ca'])) { $options['cafile'] = $query['ca']; }
-        if ($body !== null) { $options['json'] = $body; }
-        return $this->http->request($method, $url, $options)->toArray();
     }
 }

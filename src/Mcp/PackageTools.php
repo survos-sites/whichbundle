@@ -37,8 +37,8 @@ final readonly class PackageTools
     {
         try {
             return $this->finder->find($question, $limit, $bundlesOnly, $includeRejected, $symfony);
-        } catch (\Symfony\Contracts\HttpClient\Exception\ExceptionInterface $e) {
-            throw new ToolCallException('The catalog search (Elasticsearch) is unavailable right now ('.$e->getMessage().'). search_packagist still works.', previous: $e);
+        } catch (\Throwable $e) {
+            throw new ToolCallException('The catalog search (Elasticsearch) is unavailable right now. Try search_packagist.', previous: $e);
         }
     }
 
@@ -73,8 +73,8 @@ final readonly class PackageTools
     {
         try {
             return $this->finder->searchPackagist($query, $type, $limit);
-        } catch (\Symfony\Contracts\HttpClient\Exception\ExceptionInterface $e) {
-            throw new ToolCallException('packagist.org did not answer ('.$e->getMessage().').', previous: $e);
+        } catch (\Throwable $e) {
+            throw new ToolCallException('packagist.org did not answer.', previous: $e);
         }
     }
 
