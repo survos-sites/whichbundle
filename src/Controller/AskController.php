@@ -34,7 +34,7 @@ use Symfony\Contracts\Cache\ItemInterface;
 final class AskController extends AbstractController
 {
     private const CONVERSATION = 'packages_chat_id';
-    private const MAX_QUESTION = 1000;
+    public const MAX_QUESTION = 1000;
     private const UNAVAILABLE = 'The assistant is temporarily unavailable. Please try again.';
 
     public function __construct(
@@ -95,7 +95,14 @@ final class AskController extends AbstractController
             if ($limited = $this->limits->reserveQuestion($request)) {
                 return $limited;
             }
+            $newConversation = $request->request->getBoolean('new');
+            if ($newConversation) {
+                $request->getSession()->remove(self::CONVERSATION);
+            }
             $this->answer($this->conversation($request), $question);
+            if ($newConversation && 'transcript' !== $request->request->get('view')) {
+                return $this->redirectToRoute('ask', status: Response::HTTP_SEE_OTHER);
+            }
         }
 
         return $this->redirectToRoute('ask', ['view' => 'transcript', '_fragment' => 'latest']);
