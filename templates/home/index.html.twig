@@ -5,13 +5,15 @@
     <div class="col-lg-8">
         <h1 class="display-6 mb-4">which<b>Bundle</b></h1>
 
+        {% if chatReady %}
+            <twig:CatalogQuestion :maxLength="max_question" :retentionDays="retention_days" />
+        {% endif %}
         <p class="lead">I'm a huge fan of third-party components, and especially Symfony bundles. If someone else has already solved the problem and made it available, yay!</p>
         <p>But Symfony has a <em>huge</em> number of bundles, and I'm only interested in the ones that work with my stack: the latest releases of PHP and Symfony. So I wrote whichBundle to filter out the noise of older bundles.</p>
         <p><strong>Now with an MCP connector!</strong> Ask your own AI assistant which bundle to use, and it answers from this catalog.</p>
 
         <div class="d-flex flex-wrap gap-2 my-4">
             <a class="btn btn-primary" href="{{ path('app_search') }}">{{ ux_icon('tabler:search', {class: 'icon'}) }} Search the catalog</a>
-            <a class="btn" href="{{ path('ask') }}">{{ ux_icon('tabler:message-chatbot', {class: 'icon'}) }} Ask a question</a>
             <a class="btn" href="{{ path('survos_ai_chat_connect') }}">{{ ux_icon('tabler:plug-connected', {class: 'icon'}) }} Connect your assistant</a>
         </div>
 

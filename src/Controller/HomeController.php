@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\ChatTurn;
 use App\Entity\Package;
 use Doctrine\DBAL\Connection;
 use Survos\DocBundle\Attribute\Screenshot;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -16,8 +18,10 @@ final class HomeController extends AbstractController
 {
     #[Screenshot('home', caption: 'About whichBundle')]
     #[Route('/', name: 'app_homepage', methods: ['GET'])]
-    public function index(Connection $db): Response
-    {
+    public function index(
+        Connection $db,
+        #[\SensitiveParameter] #[Autowire(env: 'default::ANTHROPIC_API_KEY')] ?string $chatKey,
+    ): Response {
         $counts = $db->fetchAssociative(<<<'SQL'
             SELECT count(*) AS harvested,
                    count(*) FILTER (WHERE data->>'type' = 'symfony-bundle') AS bundles,
@@ -30,6 +34,9 @@ final class HomeController extends AbstractController
 
         return $this->render('home/index.html.twig', [
             'counts' => $counts,
+            'chatReady' => '' !== trim((string) $chatKey),
+            'max_question' => AskController::MAX_QUESTION,
+            'retention_days' => ChatTurn::RETENTION_DAYS,
             'modernPhp' => Package::MODERN_PHP,
             'modernSymfony' => Package::MODERN_SYMFONY,
         ]);
