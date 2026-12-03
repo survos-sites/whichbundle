@@ -17,8 +17,8 @@ final readonly class PackageTools
     }
 
     /**
-     * Find packages for a need, in plain words, for example "TEI XML encoding", "stream large XML files
-     * with low memory", "Meilisearch for Symfony" or "convert markdown to HTML". Ranks by keywords over
+     * Find packages for a need, in plain words, for example "manage a category tree", "find missing translation keys",
+     * "Meilisearch for Symfony" or "convert markdown to HTML". Ranks by keywords over
      * name, description and README, and by meaning when the embedding service is up ("semantic" says
      * which). Each result has name, description, type (symfony-bundle or library), downloads, stars,
      * supported Symfony and PHP versions, last release date, abandoned, status and links. Only packages
@@ -46,7 +46,7 @@ final readonly class PackageTools
      * Read one package: everything find_packages returns, plus keywords, PHP and Symfony constraints,
      * its require list, homepage, source repository, replacement when abandoned, and the start of its README.
      *
-     * @param string $name Package name, e.g. "prewk/xml-string-streamer"
+     * @param string $name Package name, e.g. "symfony/translation"
      *
      * @return array<string, mixed>
      */

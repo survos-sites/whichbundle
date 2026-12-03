@@ -7,14 +7,14 @@ survos_ai_chat:
         server: packages
         checkout: packages
         lead: Find Symfony bundles and PHP libraries for a need, with their Symfony and PHP support, downloads, releases and READMEs, from your own AI assistant. The connector is read-only and needs no account.
-        claude_code_prompt: Use packages to find a memory-friendly XML parser for TEI documents in a Symfony 8.1 app.
+        claude_code_prompt: Use packages to find tools that flag translation keys missing from the French locale in my Symfony app.
         tool_descriptions:
-            find_packages: Find packages for a need in plain words (“stream large XML files”). Optionally only bundles, only a Symfony version, or also outdated (rejected) packages.
+            find_packages: Find packages for a need in plain words (“move a category and all its children”). Optionally only bundles, only a Symfony version, or also outdated (rejected) packages.
             get_package: 'Read one package by name: constraints, require list, links and the start of its README.'
             search_packagist: Search packagist.org itself, for libraries the catalog does not hold; says whether each is catalogued.
             catalog_stats: Exact counts of packages by status, bundles and rejection reasons.
         tools_note: These tools read the catalog; they do not change it.
-        prompt: Use whichBundle to recommend what to use in a Symfony 8.1 app that manages TEI-encoded XML, with memory-friendly parsing. Say whether a dedicated bundle exists, give downloads and last release for each option, and warn about abandoned ones.
-        check: 'For a quick connection check, ask your agent to call get_package with name prewk/xml-string-streamer. It should return “Stream large XML files with low memory consumption”.'
+        prompt: Use whichBundle to compare Doctrine packages for a category tree in Symfony 8.2. Which let me move a category and all its children together? Link the options and tell me when each was last released.
+        check: 'For a quick connection check, ask your agent to call get_package with name symfony/translation. Look for the package name and its Which Bundle link in the result.'
         footnotes:
             - The catalog covers Symfony bundles and the libraries around them, not every PHP library; search_packagist covers the rest.
