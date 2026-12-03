@@ -21,10 +21,11 @@
             </div>
         {% endif %}
         {% if turns is empty %}
-            <p class="text-muted">For example:
-                <em>Which bundle supports resumable file uploads in Symfony 8.2?</em>,
-                <em>Is there a Meilisearch bundle that supports Symfony 8?</em>,
-                <em>How many bundles are abandoned?</em></p>
+            <ul class="text-muted" aria-label="Example questions">
+                <li>Which Doctrine packages let me move a category and its children together in Symfony 8.2?</li>
+                <li>What tools can find missing translation keys across my Symfony app’s locales?</li>
+                <li>How many bundles are abandoned?</li>
+            </ul>
         {% endif %}
         {% if chatReady and not transcript %}
             <twig:survos:deep_chat :url="path('ask_post')" :csrfToken="csrf_token('packages_ask')" :history="history"
