@@ -27,7 +27,7 @@ final class AppMenu
     public function ask(MenuEvent $event): void
     {
         $this->add($event->getMenu(), route: 'app_search', label: 'Search', icon: 'tabler:search', translationDomain: false);
-        $this->add($event->getMenu(), route: 'ask', label: 'Ask', icon: 'tabler:message-chatbot', translationDomain: false);
+        $this->add($event->getMenu(), route: 'ask', label: 'Chat', icon: 'tabler:message-chatbot', translationDomain: false);
         // Claude, ChatGPT and Claude Code setup for /mcp, the page and route come from survos/ai-chat-bundle (config/packages/survos_ai_chat.yaml)
         $this->add($event->getMenu(), route: 'survos_ai_chat_connect', label: 'Connect your assistant', icon: 'tabler:plug-connected', translationDomain: false);
     }

@@ -1,6 +1,10 @@
 {
     "controllers": {
         "@survos/ai-chat-bundle": {
+            "deep-chat": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
             "chat": {
                 "enabled": true,
                 "fetch": "eager"

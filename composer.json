@@ -39,7 +39,7 @@
         "nyholm/psr7": "^1.8",
         "phpdocumentor/reflection-docblock": "^6.0",
         "sentry/sentry-symfony": "^5.0",
-        "survos/ai-chat-bundle": "^2.45.87",
+        "survos/ai-chat-bundle": "^2.47.1",
         "survos/api-grid-bundle": "^2.19",
         "survos/auth-bundle": "^2.18",
         "survos/core-bundle": "^2.0",

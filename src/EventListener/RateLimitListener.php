@@ -6,6 +6,7 @@ namespace App\EventListener;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -50,10 +51,14 @@ final readonly class RateLimitListener
 
         $retry = max(1, $limit->getRetryAfter()->getTimestamp() - time());
         $message = sprintf('Too many questions right now. Please try again in %s.', $retry < 120 ? $retry.' seconds' : (int) ceil($retry / 60).' minutes');
-        // The ask form is a browser page: say so on it. MCP clients get a plain 429.
+        if ('ask_post' === $request->attributes->get('_route') && 'json' === $request->getContentTypeFormat()) {
+            $event->setResponse(new JsonResponse(['error' => $message], Response::HTTP_TOO_MANY_REQUESTS, ['Retry-After' => (string) $retry]));
+
+            return;
+        }
         if ('ask_post' === $request->attributes->get('_route') && $request->hasSession()) {
             $request->getSession()->getFlashBag()->add('warning', $message);
-            $event->setResponse(new RedirectResponse($this->urls->generate('ask')));
+            $event->setResponse(new RedirectResponse($this->urls->generate('ask', ['view' => 'transcript'])));
 
             return;
         }

@@ -225,6 +225,7 @@ return [
     'datatables.net-select-dt/css/select.dataTables.min.css' => ['version' => '4.1.1', 'type' => 'css'],
     'date-fns' => ['version' => '4.4.0'],
     'debug' => ['version' => '4.4.3'],
+    'deep-chat/dist/deepChat.bundle.js' => ['version' => '2.5.1'],
     'define-data-property' => ['version' => '1.1.4'],
     'dexie' => ['version' => '4.4.4'],
     'dunder-proto/get' => ['version' => '1.0.1'],

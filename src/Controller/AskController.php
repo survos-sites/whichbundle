@@ -16,6 +16,7 @@ use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\AI\Platform\Result\MultiPartResult;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\Exception\JsonException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,6 +34,7 @@ final class AskController extends AbstractController
 {
     private const CONVERSATION = 'packages_chat_id';
     private const MAX_QUESTION = 1000;
+    private const UNAVAILABLE = 'The assistant is temporarily unavailable. Please try again.';
 
     public function __construct(
         #[Autowire(service: 'ai.agent.packages_chat')] private readonly AgentInterface $agent,
@@ -50,8 +52,18 @@ final class AskController extends AbstractController
     #[Route('/ask', name: 'ask', methods: ['GET'])]
     public function index(Request $request): Response
     {
+        $turns = $this->turns($this->conversation($request));
+        $history = [];
+        foreach ($turns as $turn) {
+            $history[] = ['role' => 'user', 'text' => $turn['question']];
+            $history[] = ['role' => 'ai', 'text' => ($turn['failed'] ?? false) ? self::UNAVAILABLE : $turn['answer']];
+        }
+
         return $this->render('ask/index.html.twig', [
-            'turns' => $this->turns($this->conversation($request)),
+            'turns' => $turns,
+            'history' => $history,
+            'transcript' => 'transcript' === $request->query->get('view'),
+            'max_question' => self::MAX_QUESTION,
             'chatReady' => $this->chatReady(),
             'retention_days' => ChatTurn::RETENTION_DAYS,
             // Shown only in dev or to ROLE_ADMIN (see the template); never the keys themselves.
@@ -68,20 +80,55 @@ final class AskController extends AbstractController
     }
 
     #[Route('/ask', name: 'ask_post', methods: ['POST'])]
-    public function ask(Request $request): RedirectResponse
+    public function ask(Request $request): Response
     {
+        if ('json' === $request->getContentTypeFormat()) {
+            return $this->message($request);
+        }
+        if (!$this->isCsrfTokenValid('packages_ask', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Reload the page and try again.');
+        }
         $question = trim(mb_substr((string) $request->request->get('question', ''), 0, self::MAX_QUESTION));
         if ('' !== $question && $this->chatReady()) {
             $id = $this->conversation($request);
             $this->answer($id, $question);
         }
 
-        return $this->redirectToRoute('ask', ['_fragment' => 'latest']);
+        return $this->redirectToRoute('ask', ['view' => 'transcript', '_fragment' => 'latest']);
+    }
+
+    private function message(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('packages_ask', $request->headers->get('X-CSRF-TOKEN'))) {
+            return $this->json(['error' => 'Reload the page and try again.'], Response::HTTP_FORBIDDEN);
+        }
+        try {
+            $messages = $request->toArray()['messages'] ?? null;
+        } catch (JsonException) {
+            return $this->json(['error' => 'Expected a JSON message.'], Response::HTTP_BAD_REQUEST);
+        }
+        $message = $messages[0] ?? null;
+        $question = is_string($message['text'] ?? null) ? trim($message['text']) : '';
+        if (!is_array($messages) || count($messages) !== 1 || ($message['role'] ?? null) !== 'user'
+            || '' === $question || mb_strlen($question) > self::MAX_QUESTION) {
+            return $this->json(['error' => sprintf('Enter a question of 1–%d characters.', self::MAX_QUESTION)], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+        if (!$this->chatReady()) {
+            return $this->json(['error' => self::UNAVAILABLE], Response::HTTP_SERVICE_UNAVAILABLE);
+        }
+
+        $turn = $this->answer($this->conversation($request), $question);
+        return ($turn['failed'] ?? false)
+            ? $this->json(['error' => self::UNAVAILABLE], Response::HTTP_SERVICE_UNAVAILABLE)
+            : $this->json(['text' => $turn['answer']]);
     }
 
     #[Route('/ask/reset', name: 'ask_reset', methods: ['POST'])]
     public function reset(Request $request): RedirectResponse
     {
+        if (!$this->isCsrfTokenValid('packages_reset', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Reload the page and try again.');
+        }
         $request->getSession()->remove(self::CONVERSATION);
 
         return $this->redirectToRoute('ask');
@@ -107,7 +154,7 @@ final class AskController extends AbstractController
             $turn = ['question' => $question, 'answer' => $answer, 'tools' => $this->log->calls()];
         } catch (\Throwable $e) {
             $this->logger->error('Catalog chat failed: {message}', ['message' => $e->getMessage(), 'exception' => $e]);
-            $turn = ['question' => $question, 'answer' => 'The assistant could not answer: '.$e->getMessage(), 'tools' => $this->log->calls(), 'failed' => true];
+            $turn = ['question' => $question, 'answer' => self::UNAVAILABLE, 'tools' => $this->log->calls(), 'failed' => true];
         }
         $this->save($id, $turn, (int) ((hrtime(true) - $started) / 1_000_000));
         $turn['html'] = (string) (new CommonMarkConverter(['html_input' => 'escape', 'allow_unsafe_links' => false]))->convert($turn['answer']);
