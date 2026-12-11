@@ -9,3 +9,6 @@ workers:
     package_embeddings:
         cmd: ['php', 'bin/console', 'messenger:consume', 'bundle.embed', '--no-debug']
         watch: ['config', 'src', '.env.local', 'vendor/composer/installed.json']
+
+http:
+    port: 8142  # dedicated port, see ~/.cloudflared/ports
