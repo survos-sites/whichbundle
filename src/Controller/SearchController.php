@@ -25,6 +25,9 @@ final class SearchController extends AbstractController
         'sourceType' => 'Source',
     ];
 
+    /** Facets with more values than one list shows: their search box asks the server. */
+    private const array SEARCHABLE_FACETS = ['vendor'];
+
     #[Screenshot('search', caption: 'Faceted search', wait: '.ais-Hits, .hits, [data-controller]')]
     #[Route('/search', name: 'app_search', methods: ['GET'])]
     public function index(
@@ -42,6 +45,7 @@ final class SearchController extends AbstractController
             'templateVersion' => substr(hash_file('sha256', $this->getParameter('kernel.project_dir').'/templates/search/package.browser.twig'), 0, 12),
             'facets' => array_intersect_key(self::FACETS, array_flip($available)),
             'sorts' => $sorts,
+            'searchableFacets' => self::SEARCHABLE_FACETS,
             'indexProblem' => $this->indexProblem($http, $dsn, $prefix.'package'),
         ]);
     }

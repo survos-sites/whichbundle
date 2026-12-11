@@ -30,7 +30,7 @@ bin/console elastic:index:populate</pre>
     <div class="pk-workspace">
         <aside class="pk-sidebar" aria-label="Search filters">
             <div class="pk-filter-heading"><h2>Refine results</h2><div {{ stimulus_target(sc, 'clear') }}></div></div>
-            {% for field, label in facets %}<section class="pk-facet"><h3>{{ label }}</h3><div data-field="{{ field }}" data-label="{{ label }}" {{ stimulus_target(sc, 'facet') }}></div></section>{% endfor %}
+            {% for field, label in facets %}<section class="pk-facet"><h3>{{ label }}</h3><div data-field="{{ field }}" data-label="{{ label }}"{% if field in searchableFacets %} data-searchable="true"{% endif %} {{ stimulus_target(sc, 'facet') }}></div></section>{% endfor %}
         </aside>
         <main class="pk-results">
             <div class="pk-toolbar"><div aria-live="polite" {{ stimulus_target(sc, 'stats') }}></div><div aria-label="Sort results" {{ stimulus_target(sc, 'sort') }}></div></div>
