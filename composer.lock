@@ -7917,16 +7917,16 @@
         },
         {
             "name": "survos/auth-bundle",
-            "version": "2.47.0",
+            "version": "2.47.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/auth-bundle.git",
-                "reference": "ee769488bcf2190e88d61ed49b3e2acb6da0d5a5"
+                "reference": "add6b60eea4d06d035a0d96933fb54704180a0cb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/auth-bundle/zipball/ee769488bcf2190e88d61ed49b3e2acb6da0d5a5",
-                "reference": "ee769488bcf2190e88d61ed49b3e2acb6da0d5a5",
+                "url": "https://api.github.com/repos/survos/auth-bundle/zipball/add6b60eea4d06d035a0d96933fb54704180a0cb",
+                "reference": "add6b60eea4d06d035a0d96933fb54704180a0cb",
                 "shasum": ""
             },
             "require": {
@@ -7985,7 +7985,7 @@
             "description": "Helper commands and classes for symfony security",
             "support": {
                 "issues": "https://github.com/survos/auth-bundle/issues",
-                "source": "https://github.com/survos/auth-bundle/tree/2.47.0"
+                "source": "https://github.com/survos/auth-bundle/tree/2.47.28"
             },
             "funding": [
                 {
@@ -7993,8 +7993,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-03T13:28:02+00:00",
-            "published-time": "2026-12-03T13:28:13+00:00"
+            "time": "2026-12-16T17:15:29+00:00",
+            "published-time": "2026-12-16T17:16:09+00:00"
         },
         {
             "name": "survos/core-bundle",
@@ -8201,16 +8201,16 @@
         },
         {
             "name": "survos/elastic-bundle",
-            "version": "2.45.92",
+            "version": "2.47.32",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/elastic-bundle.git",
-                "reference": "38b56018d17797507543fcb1c46738b7fcc6314b"
+                "reference": "1f8e730d1ff85888ce6503c342bf43033fcad842"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/elastic-bundle/zipball/38b56018d17797507543fcb1c46738b7fcc6314b",
-                "reference": "38b56018d17797507543fcb1c46738b7fcc6314b",
+                "url": "https://api.github.com/repos/survos/elastic-bundle/zipball/1f8e730d1ff85888ce6503c342bf43033fcad842",
+                "reference": "1f8e730d1ff85888ce6503c342bf43033fcad842",
                 "shasum": ""
             },
             "require": {
@@ -8258,7 +8258,7 @@
             "description": "Elasticsearch index lifecycle for Symfony: create/populate/status, and Doctrine change spooling. The query and faceted-UI half lives in survos/search-bundle.",
             "support": {
                 "issues": "https://github.com/survos/elastic-bundle/issues",
-                "source": "https://github.com/survos/elastic-bundle/tree/2.45.92"
+                "source": "https://github.com/survos/elastic-bundle/tree/2.47.32"
             },
             "funding": [
                 {
@@ -8266,8 +8266,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T12:01:23+00:00",
-            "published-time": "2026-11-26T12:20:56+00:00"
+            "time": "2026-12-19T12:48:48+00:00",
+            "published-time": "2026-12-19T12:48:52+00:00"
         },
         {
             "name": "survos/field-bundle",
@@ -8831,16 +8831,16 @@
         },
         {
             "name": "survos/search-bundle",
-            "version": "2.47.17",
+            "version": "2.47.32",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/search-bundle.git",
-                "reference": "ba099c0f359946c5893a8b37f194b788f75b828e"
+                "reference": "f0f7a952154c11826bfdf212d39c094aaaf32768"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/search-bundle/zipball/ba099c0f359946c5893a8b37f194b788f75b828e",
-                "reference": "ba099c0f359946c5893a8b37f194b788f75b828e",
+                "url": "https://api.github.com/repos/survos/search-bundle/zipball/f0f7a952154c11826bfdf212d39c094aaaf32768",
+                "reference": "f0f7a952154c11826bfdf212d39c094aaaf32768",
                 "shasum": ""
             },
             "require": {
@@ -8921,7 +8921,7 @@
             ],
             "support": {
                 "issues": "https://github.com/survos/search-bundle/issues",
-                "source": "https://github.com/survos/search-bundle/tree/2.47.17"
+                "source": "https://github.com/survos/search-bundle/tree/2.47.32"
             },
             "funding": [
                 {
@@ -8929,8 +8929,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-11T14:30:03+00:00",
-            "published-time": "2026-12-11T14:30:08+00:00"
+            "time": "2026-12-19T11:58:25+00:00",
+            "published-time": "2026-12-19T12:48:59+00:00"
         },
         {
             "name": "survos/tabler-bundle",
@@ -9040,16 +9040,16 @@
         },
         {
             "name": "survos/workflow-extras-bundle",
-            "version": "2.45.92",
+            "version": "2.47.21",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/workflow-extras-bundle.git",
-                "reference": "dbd54a778381bdcb0e47b32ef5558be761bef9c9"
+                "reference": "0bcc62a69e106903ce0d507406dc586f91c0a9a8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/workflow-extras-bundle/zipball/dbd54a778381bdcb0e47b32ef5558be761bef9c9",
-                "reference": "dbd54a778381bdcb0e47b32ef5558be761bef9c9",
+                "url": "https://api.github.com/repos/survos/workflow-extras-bundle/zipball/0bcc62a69e106903ce0d507406dc586f91c0a9a8",
+                "reference": "0bcc62a69e106903ce0d507406dc586f91c0a9a8",
                 "shasum": ""
             },
             "require": {
@@ -9066,7 +9066,9 @@
             "suggest": {
                 "doctrine/doctrine-bundle": "Initial marking and kickoff on persist, plus state:iterate and state:stats",
                 "survos/workflow-messenger-bundle": "Execute transitions marked async through Symfony Messenger",
-                "symfony/twig-bundle": "The workflow explorer at /workflow/{flowCode}"
+                "symfony/twig-bundle": "The workflow explorer at /workflow/{flowCode}",
+                "symfony/ux-icons": "Entity icons (from field-bundle's #[EntityMeta]) on the workflow explorer",
+                "symfony/ux-twig-component": "The <twig:workflow:marking> component: an entity's place and transition buttons"
             },
             "type": "symfony-bundle",
             "extra": {
@@ -9092,7 +9094,7 @@
             ],
             "support": {
                 "issues": "https://github.com/survos/workflow-extras-bundle/issues",
-                "source": "https://github.com/survos/workflow-extras-bundle/tree/2.45.92"
+                "source": "https://github.com/survos/workflow-extras-bundle/tree/2.47.21"
             },
             "funding": [
                 {
@@ -9100,8 +9102,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T12:01:17+00:00",
-            "published-time": "2026-11-26T12:21:00+00:00"
+            "time": "2026-12-14T14:04:35+00:00",
+            "published-time": "2026-12-14T14:05:09+00:00"
         },
         {
             "name": "survos/workflow-messenger-bundle",
@@ -22719,16 +22721,16 @@
         },
         {
             "name": "survos/doc-bundle",
-            "version": "2.45.94",
+            "version": "2.47.22",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/doc-bundle.git",
-                "reference": "2562afa2e3b5624ee8dcfff7b67135f092b83df9"
+                "reference": "d449206cf181f77fcf12e101ab8a3ddc739b1cbb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/doc-bundle/zipball/2562afa2e3b5624ee8dcfff7b67135f092b83df9",
-                "reference": "2562afa2e3b5624ee8dcfff7b67135f092b83df9",
+                "url": "https://api.github.com/repos/survos/doc-bundle/zipball/d449206cf181f77fcf12e101ab8a3ddc739b1cbb",
+                "reference": "d449206cf181f77fcf12e101ab8a3ddc739b1cbb",
                 "shasum": ""
             },
             "require": {
@@ -22781,7 +22783,7 @@
             "description": "Build Sphinx documentation for a Symfony project, using Twig templates",
             "support": {
                 "issues": "https://github.com/survos/doc-bundle/issues",
-                "source": "https://github.com/survos/doc-bundle/tree/2.45.94"
+                "source": "https://github.com/survos/doc-bundle/tree/2.47.22"
             },
             "funding": [
                 {
@@ -22789,8 +22791,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T11:36:26+00:00",
-            "published-time": "2026-11-27T11:37:06+00:00"
+            "time": "2026-12-14T15:18:54+00:00",
+            "published-time": "2026-12-14T18:56:25+00:00"
         },
         {
             "name": "survos/supervisor-bundle",
@@ -22843,16 +22845,16 @@
         },
         {
             "name": "survos/tui-extras-bundle",
-            "version": "2.45.57",
+            "version": "2.47.33",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/tui-extras-bundle.git",
-                "reference": "e9e0069dd4204b79dd91828f975f77532651983c"
+                "reference": "44f0923acbf1cd4c7b4a13603ee1f07393bbe1ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/tui-extras-bundle/zipball/e9e0069dd4204b79dd91828f975f77532651983c",
-                "reference": "e9e0069dd4204b79dd91828f975f77532651983c",
+                "url": "https://api.github.com/repos/survos/tui-extras-bundle/zipball/44f0923acbf1cd4c7b4a13603ee1f07393bbe1ac",
+                "reference": "44f0923acbf1cd4c7b4a13603ee1f07393bbe1ac",
                 "shasum": ""
             },
             "require": {
@@ -22862,10 +22864,17 @@
                 "symfony/console": "^8.2",
                 "symfony/finder": "^8.2",
                 "symfony/tui": "^8.2",
-                "tempest/highlight": "^2.0"
+                "tempest/highlight": "^2.0",
+                "wachterjohannes/tui-mouse": "^0.1.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^13.0",
+                "survos/a2ui": "^2.5"
             },
             "suggest": {
                 "doctrine/dbal": "For DoctrineTableSource",
+                "ext-fileinfo": "Detect media types for local browser previews.",
+                "survos/a2ui": "Enable terminal and browser A2UI 1.0 forms and local action events.",
                 "survos/field-bundle": "For FieldDescriptor-based column definitions via TuiColumn::fromFieldDescriptor()"
             },
             "bin": [
@@ -22873,6 +22882,11 @@
             ],
             "type": "symfony-bundle",
             "extra": {
+                "ai-mate": {
+                    "skills": [
+                        "skills"
+                    ]
+                },
                 "symfony": {
                     "require": "^8.2"
                 }
@@ -22896,7 +22910,7 @@
             ],
             "support": {
                 "issues": "https://github.com/survos/tui-extras-bundle/issues",
-                "source": "https://github.com/survos/tui-extras-bundle/tree/2.45.57"
+                "source": "https://github.com/survos/tui-extras-bundle/tree/2.47.33"
             },
             "funding": [
                 {
@@ -22904,8 +22918,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-16T13:31:32+00:00",
-            "published-time": "2026-11-16T13:31:37+00:00"
+            "time": "2026-12-19T13:42:50+00:00",
+            "published-time": "2026-12-19T13:43:33+00:00"
         },
         {
             "name": "symfony/debug-bundle",
@@ -23299,6 +23313,57 @@
             ],
             "time": "2026-10-27T07:32:29+00:00",
             "published-time": "2026-10-27T07:33:02+00:00"
+        },
+        {
+            "name": "wachterjohannes/tui-mouse",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/wachterjohannes/tui-mouse.git",
+                "reference": "5c5016cab7a0753e7703f3cefeab0fed5589734f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wachterjohannes/tui-mouse/zipball/5c5016cab7a0753e7703f3cefeab0fed5589734f",
+                "reference": "5c5016cab7a0753e7703f3cefeab0fed5589734f",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4",
+                "revolt/event-loop": "^1.0",
+                "symfony/tui": "^8.1"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "suggest": {
+                "ext-pcntl": "Restores the terminal on SIGTERM, SIGINT and SIGHUP",
+                "ext-posix": "Lets the signal handler pass the signal on after the restore"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "WachterJohannes\\TuiMouse\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Mouse support for symfony/tui, without touching vendor code",
+            "keywords": [
+                "mouse",
+                "symfony",
+                "terminal",
+                "tui"
+            ],
+            "support": {
+                "issues": "https://github.com/wachterjohannes/tui-mouse/issues",
+                "source": "https://github.com/wachterjohannes/tui-mouse/tree/v0.1.0"
+            },
+            "time": "2026-09-29T08:23:24+00:00",
+            "published-time": "2026-09-29T08:34:06+00:00"
         }
     ],
     "aliases": [],
